@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LeaveX — Admin</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Admin Panel</h2>
+      <nav>
+        <a href="#" data-view="dashboard" class="navlink active">Dashboard</a>
+        <a href="#" data-view="students" class="navlink">All Students</a>
+        <a href="#" data-view="applications" class="navlink">All Applications</a>
+        <a href="#" data-view="addstudent" class="navlink">Add Student</a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+      <header class="topbar">
+        <div class="brand">LeaveX — Hostel Leave Management System</div>
+        <div class="top-actions">
+          <span id="adminReg"></span>
+          <button id="logoutBtn" class="btn small">Logout</button>
+        </div>
+      </header>
+
+      <section class="content" id="content">
+        <!-- Dashboard -->
+        <div id="view-dashboard" class="view">
+          <h3>Dashboard</h3>
+          <div class="grid cards">
+            <div class="card stat">
+              <div class="label">Total Applications</div>
+              <div id="stat-total" class="big">0</div>
+            </div>
+            <div class="card stat">
+              <div class="label">Accepted</div>
+              <div id="stat-accepted" class="big">0</div>
+            </div>
+            <div class="card stat">
+              <div class="label">Rejected</div>
+              <div id="stat-rejected" class="big">0</div>
+            </div>
+            <div class="card stat">
+              <div class="label">Pending</div>
+              <div id="stat-pending" class="big">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Students -->
+        <div id="view-students" class="view hidden">
+          <h3>All Students</h3>
+          <div class="card tablecard">
+            <table id="studentsTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Reg No</th>
+                  <th>Year</th>
+                  <th>Branch</th>
+                  <th>Hostel Room</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- All Applications -->
+        <div id="view-applications" class="view hidden">
+          <h3>All Applications</h3>
+          <div class="card tablecard">
+            <table id="applicationsTable">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Type</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Student -->
+        <div id="view-addstudent" class="view hidden">
+          <h3>Add Student</h3>
+          <div class="card formcard">
+            <form id="addStudentForm">
+              <div class="grid-2">
+                <input name="name" placeholder="Student Name" required />
+                <input name="reg_no" placeholder="Reg No" required />
+                <input name="dob" type="date" placeholder="DOB" required />
+
+                <!-- Dropdown for Year of Study -->
+                <select name="year_of_study" required>
+                  <option value="">Select Year of Study</option>
+                  <option>1st Year</option>
+                  <option>2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year</option>
+                </select>
+
+                <!-- Dropdown for Branch/Department -->
+                <select name="branch" required>
+                  <option value="">Select Department</option>
+                  <option>Computer Science and Engineering (CSE)</option>
+                  <option>Information Technology (IT)</option>
+                  <option>Electronics and Communication Engineering (ECE)</option>
+                  <option>Electrical and Electronics Engineering (EEE)</option>
+                  <option>Mechanical Engineering (ME)</option>
+                  <option>Civil Engineering (CE)</option>
+                  <option>Chemical Engineering (CHE)</option>
+                  <option>Biotechnology (BT)</option>
+                  <option>Metallurgical and Materials Engineering (MME)</option>
+                  <option>Artificial Intelligence and Data Science (AIDS)</option>
+                  <option>Electronics and Instrumentation Engineering (EIE)</option>
+                  <option>Automobile Engineering (AE)</option>
+                  <option>Aerospace Engineering</option>
+                  <option>Environmental Engineering</option>
+                </select>
+
+                <input name="phone" placeholder="Phone" />
+                <input name="email" placeholder="Email" />
+                <input name="hostel_room_no" placeholder="Hostel Room No" />
+                <input name="parent_name" placeholder="Parent Name" />
+                <input name="parent_phone" placeholder="Parent Phone" />
+                <input name="parent_address" placeholder="Parent Address" />
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn">Add Student</button>
+                <div id="addMsg" class="small muted"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module">
+    import { initDB } from './js/storage.js';
+    import { requireAdmin, logout } from './js/auth.js';
+    import { renderStudentsTable, renderApplicationsTable, updateStats, handleAddStudent } from './js/admin.js';
+
+    initDB();
+    const admin = requireAdmin();
+    document.getElementById('adminReg').textContent = admin?.reg_no || '';
+
+    // Sidebar navigation
+    const links = document.querySelectorAll('.navlink');
+    links.forEach(l => l.addEventListener('click', e => {
+      e.preventDefault();
+      links.forEach(x => x.classList.remove('active'));
+      l.classList.add('active');
+      const view = l.dataset.view;
+      document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('view-' + view).classList.remove('hidden');
+
+      // Render view data
+      if (view === 'students') renderStudentsTable();
+      if (view === 'applications') renderApplicationsTable();
+      if (view === 'dashboard') updateStats();
+    }));
+
+    // Initial render
+    updateStats();
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', () => logout());
+
+    // Add Student form
+    handleAddStudent(
+      document.getElementById('addStudentForm'),
+      document.getElementById('addMsg'),
+      () => {
+        // Refresh list if on student view
+        if (!document.getElementById('view-students').classList.contains('hidden')) renderStudentsTable();
+      }
+    );
+  </script>
+</body>
+</html>

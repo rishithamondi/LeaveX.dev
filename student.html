@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LeaveX — Student</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>Student</h2>
+      <nav>
+        <a href="#" data-view="dashboard" class="navlink active">Dashboard</a>
+        <a href="#" data-view="myleaves" class="navlink">All Leaves</a>
+        <a href="#" data-view="apply" class="navlink">Apply Leave</a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="brand">LeaveX — Student</div>
+        <div class="top-actions">
+          <span id="studentReg"></span>
+          <button id="logoutBtn" class="btn small">Logout</button>
+        </div>
+      </header>
+
+      <section class="content" id="content">
+        <div id="view-dashboard" class="view">
+          <h3>Dashboard</h3>
+          <div class="grid cards">
+            <div class="card stat"><div class="label">Accepted</div><div id="s-accepted" class="big">0</div></div>
+            <div class="card stat"><div class="label">Rejected</div><div id="s-rejected" class="big">0</div></div>
+            <div class="card stat"><div class="label">Pending</div><div id="s-pending" class="big">0</div></div>
+          </div>
+        </div>
+
+        <div id="view-myleaves" class="view hidden">
+          <h3>My Leaves</h3>
+          <div class="card tablecard">
+            <table id="myLeavesTable">
+              <thead>
+                <tr><th>Type</th><th>From</th><th>To</th><th>Reason</th><th>Status</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="view-apply" class="view hidden">
+          <h3>Apply Leave</h3>
+          <div class="card formcard">
+            <form id="applyForm">
+              <input name="leave_type" placeholder="Leave Type (e.g., Medical)" required />
+              <input name="start_date" type="date" required />
+              <input name="end_date" type="date" required />
+              <textarea name="reason" placeholder="Reason"></textarea>
+              <div class="form-actions">
+                <button type="submit" class="btn">Apply</button>
+                <div id="applyMsg" class="small muted"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initDB, readDB, writeDB } from './js/storage.js';
+    import { requireStudent, logout, getSession } from './js/auth.js';
+    import { renderMyLeaves, renderStudentStats, handleApplyLeave } from './js/student.js';
+
+    initDB();
+    const session = requireStudent();
+    document.getElementById('studentReg').textContent = session.reg_no || '';
+
+    // nav
+    const links = document.querySelectorAll('.navlink');
+    links.forEach(l => l.addEventListener('click', e => {
+      e.preventDefault();
+      links.forEach(x => x.classList.remove('active'));
+      l.classList.add('active');
+      const view = l.dataset.view;
+      document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('view-' + view).classList.remove('hidden');
+
+      if (view === 'myleaves') renderMyLeaves();
+      if (view === 'dashboard') renderStudentStats();
+    }));
+
+    // initial render
+    renderStudentStats();
+
+    document.getElementById('logoutBtn').addEventListener('click', () => logout());
+
+    handleApplyLeave(document.getElementById('applyForm'), document.getElementById('applyMsg'));
+  </script>
+</body>
+</html>

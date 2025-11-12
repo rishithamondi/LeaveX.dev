@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LeaveX — Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="card login-card">
+      <h1>LeaveX</h1>
+      <p class="muted">Hostel Leave Management System</p>
+
+      <div class="mode-toggle">
+        <button id="btn-admin" class="mode active">Admin</button>
+        <button id="btn-student" class="mode">Student</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <input id="username" placeholder="Admin Reg No or Student Username (Reg No)" required />
+        <input id="password" placeholder="Password" type="password" required />
+        <div id="loginErr" class="error"></div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <div class="help small">
+        <strong>Admin creds:</strong> ADM202327 / 22102006
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initDB, readDB, writeDB } from './js/storage.js';
+    import { adminLogin, studentLogin, setSession } from './js/auth.js';
+
+    // Init mock DB if empty
+    initDB();
+
+    const btnAdmin = document.getElementById('btn-admin');
+    const btnStudent = document.getElementById('btn-student');
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const loginForm = document.getElementById('loginForm');
+    const loginErr = document.getElementById('loginErr');
+    let mode = 'admin';
+
+    btnAdmin.addEventListener('click', () => {
+      mode = 'admin';
+      btnAdmin.classList.add('active');
+      btnStudent.classList.remove('active');
+      username.placeholder = 'Admin Reg No';
+      password.placeholder = 'Password';
+      loginErr.textContent = '';
+    });
+
+    btnStudent.addEventListener('click', () => {
+      mode = 'student';
+      btnStudent.classList.add('active');
+      btnAdmin.classList.remove('active');
+      username.placeholder = 'Student Username (Reg No)';
+      password.placeholder = 'Password (YYYYMMDD)';
+      loginErr.textContent = '';
+    });
+
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      loginErr.textContent = '';
+      const u = username.value.trim();
+      const p = password.value.trim();
+      if (!u || !p) { loginErr.textContent = 'Fill required fields'; return; }
+
+      if (mode === 'admin') {
+        const ok = adminLogin(u, p);
+        if (ok) {
+          setSession({ role: 'admin', reg_no: u });
+          location.href = 'admin.html';
+        } else {
+          loginErr.textContent = 'Invalid admin credentials';
+        }
+      } else {
+        const ok = studentLogin(u, p);
+        if (ok) {
+          setSession({ role: 'student', reg_no: u });
+          location.href = 'student.html';
+        } else {
+          loginErr.textContent = 'Invalid student credentials or not added by admin';
+        }
+      }
+    });
+
+    // If already logged in, redirect
+    const db = readDB();
+    const session = JSON.parse(localStorage.getItem('leavex_session') || 'null');
+    if (session?.role === 'admin') location.href = 'admin.html';
+    if (session?.role === 'student') location.href = 'student.html';
+  </script>
+</body>
+</html>

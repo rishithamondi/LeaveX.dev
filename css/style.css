@@ -1,0 +1,553 @@
+/* ========== GLOBAL RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+:root {
+  --bg: #f3f4f6;
+  --sidebar: #0f172a;
+  --accent: #2563eb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --pending: #f59e0b;
+  --border: #e5e7eb;
+  --gradient: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+/* ========== BODY ========== */
+body {
+  background: var(--bg);
+  color: #111827;
+  min-height: 100vh;
+}
+
+/* ========== LOGIN PAGE ========== */
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, #93c5fd, #2563eb);
+  padding: 30px;
+}
+
+.login-card {
+  width: 400px;
+  padding: 2rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: fadeIn 0.6s ease;
+}
+
+.login-card h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.mode-toggle {
+  display: flex;
+  gap: 10px;
+  margin: 1rem 0;
+}
+
+.mode {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: #fff;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.mode.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.5);
+}
+
+/* ========== LOGIN FORM FIX ========== */
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  max-width: 340px;         /* matches width of toggle buttons */
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.2);
+}
+
+/* make button same width as inputs */
+.form .btn {
+  width: 100%;
+  max-width: 340px;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+/*.form input,
+.form textarea,
+.form select {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+*/
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  border-color: var(--accent);
+}
+
+.btn {
+  background: var(--gradient);
+  color: #fff;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+/* ========== APP LAYOUT ========== */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--sidebar);
+  color: #fff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Sidebar title */
+.sidebar h2 {
+  font-weight: 600;
+  font-size: 1.3rem;
+  border-bottom: 2px solid #1e293b;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+/* Sidebar navigation links FIXED */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar nav a {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.25s ease;
+  font-weight: 500;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #1e293b;
+  color: #fff;
+  transform: translateX(3px);
+}
+
+/* ========== MAIN SECTION ========== */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn.small {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* ========== CONTENT ========== */
+.content {
+  padding: 20px;
+  background: var(--bg);
+  flex: 1;
+}
+
+h3 {
+  margin-bottom: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.grid.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.card.stat {
+  text-align: center;
+  border-top: 4px solid var(--accent);
+  transition: 0.3s;
+}
+
+.card.stat:hover {
+  transform: scale(1.03);
+}
+
+.card.stat .label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.big {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ========== TABLES ========== */
+.tablecard {
+  overflow: auto;
+}
+
+.tablecard table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tablecard th,
+.tablecard td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.tablecard th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+.tablecard tr:hover {
+  background: #f3f4f6;
+}
+
+/* ========== FORM STYLES ========== */
+.formcard input,
+.formcard select,
+.formcard textarea {
+  width: 100%;
+}
+
+.formcard .grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.form-actions {
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ========== STATUS BADGES ========== */
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status.accepted {
+  background: var(--success);
+}
+.status.rejected {
+  background: var(--danger);
+}
+.status.pending {
+  background: var(--pending);
+}
+
+/* ========== BUTTONS ========== */
+.action-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-accept {
+  background: var(--success);
+}
+
+.btn-reject {
+  background: var(--danger);
+}
+
+.action-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+  .main {
+    padding: 10px;
+  }
+  .formcard .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========= UNIVERSAL FORM INPUT STYLE UPGRADE ========= */
+/* Applies to all forms (Admin + Student) without breaking layout */
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;               /* soft round corners */
+  background-color: #fff;
+  font-size: 15px;
+  color: #111827;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+}
+
+form input:hover,
+form select:hover,
+form textarea:hover {
+  border-color: #c7d2fe;             /* subtle hover border */
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08);
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);  /* blue glow */
+}
+
+form select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #2563eb 50%), 
+                    linear-gradient(135deg, #2563eb 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px),
+                       calc(100% - 13px) calc(1em + 2px);
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Smooth placeholder styling */
+form input::placeholder,
+form textarea::placeholder {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* Required field indicator color */
+.req {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* ======== UNIVERSAL BUTTON STYLING (Admin + Student) ======== */
+
+/* Default button style */
+button,
+.btn,
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 20px;
+  min-width: 140px;                 /* ensures consistent width */
+  height: 44px;                     /* unified height */
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* Primary buttons (default blue ones) */
+.btn,
+button.btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+}
+
+.btn:hover,
+button.btn:hover {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+/* Accept & Reject action buttons */
+.action-btn.btn-accept {
+  background: #16a34a;
+  color: #fff;
+}
+
+.action-btn.btn-reject {
+  background: #dc2626;
+  color: #fff;
+}
+
+.action-btn.btn-accept:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+}
+
+.action-btn.btn-reject:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+}
+
+/* Small buttons (like Logout) */
+.btn.small,
+button.small {
+  font-size: 14px;
+  padding: 10px 16px;
+  min-width: 120px;
+  height: 40px;
+}
+
+/* Disable focus outline flash */
+button:focus,
+.btn:focus {
+  outline: none;
+}
+
+/* Ensure disabled buttons look dimmed */
+button:disabled,
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
